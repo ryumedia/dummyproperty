@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properti Impian Anda | Jual Beli Rumah & Apartemen</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS for theme -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://blogger.googleusercontent.com/img/a/AVvXsEhkpGan91s7RipeoivGfSGUZiH09NZsAUdKjpvbYl37kodCqsJ-wTfJAGAdflcP74rgByAOKTFqchHrel9XIoCEXKQOXP59NouooE90dgBvfP6r_5QRa6mszQylv3SnlbMS67W43RispYLOF9LfKmovXhh5XW9urSKa2Y30s6QzaaD4l6CYLeNx4SHa-1M');
+            background-size: cover;
+            background-position: center;
+        }
+        .cta-bg {
+            background-color: #374151; /* gray-800 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-indigo-600 back-to-main">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 inline-block mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10.496 2.132a1 1 0 00-1.992 0l-4 8a1 1 0 00.996 1.368h8a1 1 0 00.996-1.368l-4-8zM10 13a1 1 0 100-2 1 1 0 000 2zM3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd" />
+                </svg>
+                RumahImpian
+            </a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#hero" class="text-gray-600 hover:text-indigo-600 transition duration-300 back-to-main">Beranda</a>
+                <a href="#properti" class="text-gray-600 hover:text-indigo-600 transition duration-300">Properti</a>
+                <a href="#tentang" class="text-gray-600 hover:text-indigo-600 transition duration-300">Tentang Kami</a>
+                <a href="#kontak" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition duration-300">Hubungi Kami</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#hero" class="block py-2 text-gray-600 hover:text-indigo-600 back-to-main">Beranda</a>
+            <a href="#properti" class="block py-2 text-gray-600 hover:text-indigo-600">Properti</a>
+             <a href="#tentang" class="block py-2 text-gray-600 hover:text-indigo-600">Tentang Kami</a>
+            <a href="#kontak" class="block mt-2 bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 w-full text-center">Hubungi Kami</a>
+        </div>
+    </header>
+
+    <main>
+        <div id="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-bg h-[80vh] flex items-center justify-center text-white">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">Temukan Properti Impian Anda</h1>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Membantu Anda menemukan rumah atau apartemen terbaik dengan mudah dan cepat.</p>
+                
+                <!-- Search Form -->
+                <div class="bg-white p-4 md:p-6 rounded-lg shadow-xl max-w-4xl mx-auto">
+                    <form id="hero-search-form" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <input id="search-location" type="text" placeholder="Masukkan Lokasi (e.g. Jakarta Selatan)" class="p-3 border border-gray-300 rounded-md text-gray-700 col-span-1 md:col-span-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <select id="search-type" class="p-3 border border-gray-300 rounded-md text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="semua tipe">Semua Tipe</option>
+                            <option value="rumah">Rumah</option>
+                            <option value="apartemen">Apartemen</option>
+                            <option value="tanah">Tanah</option>
+                        </select>
+                        <button type="submit" class="w-full bg-indigo-600 text-white p-3 rounded-md font-semibold hover:bg-indigo-700 transition duration-300 col-span-1">Cari Properti</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Properties Section -->
+        <section id="properti" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-2">Properti Unggulan</h2>
+                <p class="text-center text-gray-600 mb-10">Pilihan properti terbaik yang kami rekomendasikan untuk Anda.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Property Card 1 -->
+                    <div class="property-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" 
+                    data-title="Rumah Modern di Pondok Indah"
+                    data-location="Jakarta Selatan"
+                    data-price="Rp 3.5 Miliar"
+                    data-type="Rumah"
+                    data-kt="4"
+                    data-km="3"
+                    data-lb="250"
+                    data-img="https://blogger.googleusercontent.com/img/a/AVvXsEh5TdaD7x-e8sISdXEXBWl5JbqU5I6L-yWkuNM5t2zIdA1RPSSCVnfvZq5djF3KEHaOQ9VnxObQrLbxP1BOl-iT1ZoL-OwX5WwlR3aFhOX2aEGKY6nL-ksZnCGAtJCh7Fy-BzUvSlj65z1yATCAga6LEeAQ7iinTAlQJihVD8_PwhteZ-QGiJyQd_IOxyk"
+                    data-map-embed="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.7963976313004!2d107.63413017449608!3d-6.914929667677307!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e7f4e79c26b5%3A0x629a18291f2543c!2sPT%20Sarana%20Amal%20Indonesia!5e0!3m2!1sen!2sid!4v1761208556986!5m2!1sen!2sid">
+                        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEh5TdaD7x-e8sISdXEXBWl5JbqU5I6L-yWkuNM5t2zIdA1RPSSCVnfvZq5djF3KEHaOQ9VnxObQrLbxP1BOl-iT1ZoL-OwX5WwlR3aFhOX2aEGKY6nL-ksZnCGAtJCh7Fy-BzUvSlj65z1yATCAga6LEeAQ7iinTAlQJihVD8_PwhteZ-QGiJyQd_IOxyk" alt="Rumah Modern" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded-full">Rumah Baru</span>
+                            <h3 class="font-bold text-xl my-2">Rumah Modern di Pondok Indah</h3>
+                            <p class="text-gray-600 text-sm mb-4">Jakarta Selatan</p>
+                            <div class="flex justify-between items-center text-sm text-gray-700 border-t pt-4">
+                                <span><strong class="text-indigo-600">4</strong> KT</span>
+                                <span><strong class="text-indigo-600">3</strong> KM</span>
+                                <span><strong class="text-indigo-600">250</strong> m²</span>
+                            </div>
+                            <div class="mt-4">
+                                <p class="text-lg font-bold text-indigo-700">Rp 3.5 Miliar</p>
+                                <button class="view-detail-btn mt-2 w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition duration-300">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Property Card 2 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEiYHWK3Qa_i4V9MTLrLKAx97rRVvW-kaCGSo8jTpmP5mdn9L7SYwMwVBFanNDVwlLHFEDJmUkcJqHLg4gvuUnXoLsAi8aoqin3wWxmRpHMtwiYrHYrFnHL2ADIEWEQOH06mlYM_Rl8F0YdY5oTxyBQT4XH87zsG0Bl8wzktFl_X5W8wwis0rAL45hGbInE" alt="Apartemen Mewah" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <span class="text-sm bg-gray-300 text-black-800 px-2 py-1 rounded-full">Rumah Lama</span>
+                            <h3 class="font-bold text-xl my-2">Apartemen The Peak Sudirman</h3>
+                            <p class="text-gray-600 text-sm mb-4">Jakarta Pusat</p>
+                            <div class="flex justify-between items-center text-sm text-gray-700 border-t pt-4">
+                                <span><strong class="text-green-600">2</strong> KT</span>
+                                <span><strong class="text-green-600">2</strong> KM</span>
+                                <span><strong class="text-green-600">120</strong> m²</span>
+                            </div>
+                            <div class="mt-4">
+                                <p class="text-lg font-bold text-green-700">Rp 2.1 Miliar</p>
+                                <button class="view-detail-btn mt-2 w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition duration-300">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Property Card 3 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjiTyScfw_n46LyHov3ddUEEQVWIzD67J-GyPId3Z-VyPrbteUCtGjTQ8-lkNP5-Ksjjf27nxJW8qAECu04zs9XY1twAYiqGK8EFILFpwzUuFOqcClX908dU8bC0e50twrx-wdK0l2U7q8rdzpm8i5IwMr2XkoEwSS6_tLfsUvSWCC3Urpd4X7YkeYOhSY" alt="Villa Bandung" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <span class="text-sm bg-gray-300 text-black-800 px-2 py-1 rounded-full">Rumah Lama</span>
+                            <h3 class="font-bold text-xl my-2">Villa Asri di Lembang</h3>
+                            <p class="text-gray-600 text-sm mb-4">Bandung Barat</p>
+                            <div class="flex justify-between items-center text-sm text-gray-700 border-t pt-4">
+                                <span><strong class="text-yellow-600">5</strong> KT</span>
+                                <span><strong class="text-yellow-600">4</strong> KM</span>
+                                <span><strong class="text-yellow-600">400</strong> m²</span>
+                            </div>
+                            <div class="mt-4">
+                                <p class="text-lg font-bold text-yellow-700">Rp 4.2 Miliar</p>
+                                <button class="view-detail-btn mt-2 w-full bg-yellow-600 text-white py-2 rounded-md hover:bg-yellow-700 transition duration-300">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+            <a href="#" id="view-all-btn" class="bg-indigo-600 text-white px-8 py-3 rounded-md font-semibold hover:bg-indigo-700 transition duration-300 inline-block">Lihat Lebih Lengkap</a>
+            </div>
+        </section>
+        
+        <!-- About Us / Keunggulan Section -->
+        <section id="tentang" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold mb-2">Kenapa Memilih Kami?</h2>
+                    <p class="text-gray-600 mb-10 max-w-2xl mx-auto">Kami berkomitmen memberikan layanan terbaik dalam perjalanan Anda menemukan properti idaman.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-6 bg-white rounded-lg shadow-md">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 mx-auto mb-4">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Properti Terverifikasi</h3>
+                        <p class="text-gray-600">Semua properti telah melewati proses verifikasi ketat untuk memastikan legalitas dan kualitasnya.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 mx-auto mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Agen Profesional</h3>
+                        <p class="text-gray-600">Tim agen kami berpengalaman dan siap membantu Anda di setiap langkah proses jual beli.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 mx-auto mb-4">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01M12 6v-1m0-1V4m0 2.01V5M12 20v-1m0-1v-1m0-1v-1m0-1v-1m-4-3.99V12m0-1V10m0-1V8m0-1V6.01M16 12v1m0 1v1m0 1v1m0 1v1M8 12v1m0 1v1m0 1v1m0 1v1" /></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Harga Terbaik</h3>
+                        <p class="text-gray-600">Kami menawarkan harga yang kompetitif dan transparan tanpa biaya tersembunyi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="kontak" class="cta-bg text-white">
+            <div class="container mx-auto px-6 py-16 text-center">
+                <h2 class="text-3xl font-bold mb-4">Butuh Bantuan Menemukan Properti?</h2>
+                <p class="mb-8 max-w-2xl mx-auto">Tinggalkan kontak Anda, dan biarkan agen kami yang menghubungi Anda untuk konsultasi gratis.</p>
+                <form class="max-w-xl mx-auto flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Masukkan alamat email Anda" class="w-full p-3 rounded-md text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 flex-grow" required>
+                    <button type="submit" class="bg-indigo-600 text-white p-3 rounded-md font-semibold hover:bg-indigo-700 transition duration-300">Kirim Sekarang</button>
+                </form>
+            </div>
+        </section>
+        </div>
+    </main>
+
+    <!-- All Properties Page -->
+<section id="all-properties-page" class="hidden py-16 bg-white">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-2">Semua Properti</h2>
+        <p class="text-center text-gray-600 mb-10">Jelajahi semua properti yang tersedia untuk Anda.</p>
+
+        <!-- Filter Section -->
+<div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-inner">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <!-- Filter Kondisi -->
+        <div>
+            <label for="filter-kondisi" class="block text-sm font-medium text-gray-700 mb-1">Kondisi</label>
+            <select id="filter-kondisi" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">Semua Kondisi</option>
+                <option value="baru">Rumah Baru</option>
+                <option value="lama">Rumah Lama</option>
+            </select>
+        </div>
+        
+        <!-- Filter Lokasi -->
+        <div>
+            <label for="filter-lokasi" class="block text-sm font-medium text-gray-700 mb-1">Lokasi</label>
+            <select id="filter-lokasi" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">Semua Lokasi</option>
+                <option value="bandung">Bandung</option>
+                <option value="jakarta">Jakarta</option>
+                <option value="bogor">Bogor</option>
+                <option value="depok">Depok</option>
+                <option value="sukabumi">Sukabumi</option>
+            </select>
+        </div>
+        
+        <!-- Filter Harga -->
+        <div>
+            <label for="filter-harga" class="block text-sm font-medium text-gray-700 mb-1">Harga</LAbel>
+            <select id="filter-harga" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">Semua Harga</option>
+                <option value="1">&lt; 500 jt</option>
+                <option value="2">500 jt - 1 M</option>
+                <option value="3">1M - 2M</option>
+                <option value="4">&gt; 2M</option>
+            </select>
+        </div>
+
+    </div>
+</div>
+<!-- End of Filter Section -->
+
+        <div id="all-properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dummy Property Cards (9 of them) -->
+            <!-- Card 1 -->
+            <div class="property-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" 
+                    data-title="Rumah Modern di Pondok Indah"
+                    data-location="Jakarta Selatan"
+                    data-price="Rp 3.5 Miliar"
+                    data-type="Rumah"
+                    data-kt="4"
+                    data-km="3"
+                    data-lb="250"
+                    data-img="https://blogger.googleusercontent.com/img/a/AVvXsEh5TdaD7x-e8sISdXEXBWl5JbqU5I6L-yWkuNM5t2zIdA1RPSSCVnfvZq5djF3KEHaOQ9VnxObQrLbxP1BOl-iT1ZoL-OwX5WwlR3aFhOX2aEGKY6nL-ksZnCGAtJCh7Fy-BzUvSlj65z1yATCAga6LEeAQ7iinTAlQJihVD8_PwhteZ-QGiJyQd_IOxyk"
+                    data-map-embed="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.7963976313004!2d107.63413017449608!3d-6.914929667677307!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e7f4e79c26b5%3A0x629a18291f2543c!2sPT%20Sarana%20Amal%20Indonesia!5e0!3m2!1sen!2sid!4v1761208556986!5m2!1sen!2sid">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEh5TdaD7x-e8sISdXEXBWl5JbqU5I6L-yWkuNM5t2zIdA1RPSSCVnfvZq5djF3KEHaOQ9VnxObQrLbxP1BOl-iT1ZoL-OwX5WwlR3aFhOX2aEGKY6nL-ksZnCGAtJCh7Fy-BzUvSlj65z1yATCAga6LEeAQ7iinTAlQJihVD8_PwhteZ-QGiJyQd_IOxyk" alt="Rumah Modern" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded-full">Rumah Baru</span>
+                    <h3 class="font-bold text-xl my-2">Rumah Modern di Pondok Indah</h3>
+                    <p class="text-gray-600 text-sm mb-4">Jakarta Selatan</p>
+                    <p class="text-lg font-bold text-indigo-700">Rp 3.5 Miliar</p>
+                    <button class="view-detail-btn mt-2 w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700">Lihat Detail</button>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEiYHWK3Qa_i4V9MTLrLKAx97rRVvW-kaCGSo8jTpmP5mdn9L7SYwMwVBFanNDVwlLHFEDJmUkcJqHLg4gvuUnXoLsAi8aoqin3wWxmRpHMtwiYrHYrFnHL2ADIEWEQOH06mlYM_Rl8F0YdY5oTxyBQT4XH87zsG0Bl8wzktFl_X5W8wwis0rAL45hGbInE" alt="Apartemen Mewah" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded-full">Rumah Baru</span>
+                    <h3 class="font-bold text-xl my-2">Apartemen The Peak Sudirman</h3>
+                    <p class="text-gray-600 text-sm mb-4">Jakarta Pusat</p>
+                    <p class="text-lg font-bold text-green-700">Rp 2.1 Miliar</p>
+                    <button class="view-detail-btn mt-2 w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700">Lihat Detail</button>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjiTyScfw_n46LyHov3ddUEEQVWIzD67J-GyPId3Z-VyPrbteUCtGjTQ8-lkNP5-Ksjjf27nxJW8qAECu04zs9XY1twAYiqGK8EFILFpwzUuFOqcClX908dU8bC0e50twrx-wdK0l2U7q8rdzpm8i5IwMr2XkoEwSS6_tLfsUvSWCC3Urpd4X7YkeYOhSY" alt="Villa Bandung" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <span class="text-sm bg-gray-300 text-black-800 px-2 py-1 rounded-full">Rumah Lama</span>
+                    <h3 class="font-bold text-xl my-2">Villa Asri di Lembang</h3>
+                    <p class="text-gray-600 text-sm mb-4">Bandung Barat</p>
+                    <p class="text-lg font-bold text-yellow-700">Rp 4.2 Miliar</p>
+                    <button class="view-detail-btn mt-2 w-full bg-yellow-600 text-white py-2 rounded-md hover:bg-yellow-700">Lihat Detail</button>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhMv2yauTyQR-dI8-wHpDU4cC_dAQV86kwsv9MZu3DYCsuvYcV3EWK5DMAQ_MZmKNgMikIi1_5o4nZYileZKcVT7FQJVXAk4Ox_a0PsuK2CfClouSZq2bIp1jgKdRlv342yzzmHKFo-DRjoYgaMaR1JXRWCdzrPnp_dWxAbokIfzFaacfk-wStI6k2KRcQ" alt="Rumah BSD" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded-full">Rumah Baru</span>
+                    <h3 class="font-bold text-xl my-2">Rumah Cluster di BSD</h3>
+                    <p class="text-gray-600 text-sm mb-4">Tangerang Selatan</p>
+                    <p class="text-lg font-bold text-teal-700">Rp 1.8 Miliar</p>
+                    <button class="view-detail-btn mt-2 w-full bg-teal-600 text-white py-2 rounded-md hover:bg-teal-700">Lihat Detail</button>
+                </div>
+            </div>
+             <!-- Card 5 -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjz_mGkooUdH1wdaythJ8sgJC17lNhNXdSm4RB4IIG9yIrLcIBl1xS_-syp0VGZl74wvqeRqWy2f_ECvEQWnSZ1jKz5H3Tz5MsLhHRv7-9pby1J1dszprhBm_zhlxco0cPQo0ciCVvDtyH1dP3-heonkv0w416setdEgInCQjzd8nBovlzr86ZzMU1dyCw" alt="Ruko Kelapa Gading" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded-full">Rumah Baru</span>
+                    <h3 class="font-bold text-xl my-2">Ruko Strategis Kelapa Gading</h3>
+                    <p class="text-gray-600 text-sm mb-4">Jakarta Utara</p>
+                    <p class="text-lg font-bold text-orange-700">Rp 5.0 Miliar</p>
+                    <button class="view-detail-btn mt-2 w-full bg-orange-600 text-white py-2 rounded-md hover:bg-orange-700">Lihat Detail</button>
+                </div>
+            </div>
+             <!-- Card 6 -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjPGE8JPPajcfOSESncMTtf34QIwI11cY7URXDdirBTLOQDG2kVbKmXTFlmTEEOX-0x1gS4PUnS5_DOq_Igus0zWw877PbSku9oTnU9KdwPBV4sviMDBWlHXt_sgmqvnZtalUxQ3Wz-h_APpNbvnf3Fat18S37S0_u3h1kW8ZaCPvtO6BxGC3w52xWVLeU" alt="Apartemen Surabaya" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <span class="text-sm bg-gray-300 text-black-800 px-2 py-1 rounded-full">Rumah Lama</span>
+                    <h3 class="font-bold text-xl my-2">Apartemen City View Surabaya</h3>
+                    <p class="text-gray-600 text-sm mb-4">Surabaya Timur</p>
+                    <p class="text-lg font-bold text-purple-700">Rp 950 Juta</p>
+                    <button class="view-detail-btn mt-2 w-full bg-purple-600 text-white py-2 rounded-md hover:bg-purple-700">Lihat Detail</button>
+                </div>
+            </div>
+             <!-- Card 7 -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhy5OQ_nKyRLsoR8QCDhLddB_igl0Jxzl0rNsfn-gU094eXBGZTKUkev0p9ygQxzY1YqkibGqHBj9di7OUxhdloZYXNMZ14MpF9dvsY6NqtuEWM_LssZztDiYVmbyFoJsyHOs9B6SzU6klMXiGI0Pjfcd_ikFvMqZ6DL3gKDdR2Og9uxDz3DzWUKCmdrVc" alt="Rumah Jogja" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded-full">Rumah Baru</span>
+                    <h3 class="font-bold text-xl my-2">Rumah Etnik di Yogyakarta</h3>
+                    <p class="text-gray-600 text-sm mb-4">Sleman, Yogyakarta</p>
+                    <p class="text-lg font-bold text-indigo-700">Rp 1.2 Miliar</p>
+                    <button class="view-detail-btn mt-2 w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700">Lihat Detail</button>
+                </div>
+            </div>
+            <!-- Card 8 -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEiqApUgE2bxcmpGcPZdsXDH4elNL3wsPiyoOrwmNWIn6x9cwOmYsKLQEbozXUJQ5lorKlehQlpiO8g3uhh6hrvBG1R58fsp7ZVd-12VinAUUq2RpIMiyiZupvxCU3PcWhuv77Pl-HGeqEnJnWr24t51MgW2-8ySCUDiGWjzQEHy6k08V4AnNLHij7ljy_I" alt="Apartemen SCBD" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded-full">Rumah Baru</span>
+                    <h3 class="font-bold text-xl my-2">Apartemen Mewah SCBD</h3>
+                    <p class="text-gray-600 text-sm mb-4">Jakarta Selatan</p>
+                    <p class="text-lg font-bold text-green-700">Rp 6.8 Miliar</p>
+                    <button class="view-detail-btn mt-2 w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700">Lihat Detail</button>
+                </div>
+            </div>
+            <!-- Card 9 -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjFh1aYU_1CgmspidsuHmaxoulGUFT0GJ_f8ZxaB7Mz2IWAjlvfaRVmz2yqXqw6N635sCBNNqXnoJ79fbjvkDdOEhucUGaJZGf6jck8NrMhFhXx6dBoRL19dHaH21LczArp1GGzT-itebRHUK2GeR9BX36jZQutXA5xzON7vq-mK-TSVZ_4AuP12GCq8qY" alt="Villa Bali" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <span class="text-sm bg-gray-300 text-black-800 px-2 py-1 rounded-full">Rumah Lama</span>
+                    <h3 class="font-bold text-xl my-2">Villa Tepi Pantai di Bali</h3>
+                    <p class="text-gray-600 text-sm mb-4">Canggu, Bali</p>
+                    <p class="text-lg font-bold text-yellow-700">Rp 8.1 Miliar</p>
+                    <button class="view-detail-btn mt-2 w-full bg-yellow-600 text-white py-2 rounded-md hover:bg-yellow-700">Lihat Detail</button>
+                </div>
+            </div>
+        </div>
+        <!-- No Results Message -->
+        <div id="no-results-message" class="hidden text-center py-16">
+            <h3 class="text-2xl font-semibold text-gray-700 mb-2">Properti Tidak Ditemukan</h3>
+            <p class="text-gray-500">Maaf, kami tidak dapat menemukan properti yang sesuai dengan kriteria pencarian Anda.</p>
+        </div>
+    </div>
+</section>    
+
+<!-- Property Detail Page -->
+<section id="property-detail-page" class="hidden py-16 bg-white">
+    <div class="container mx-auto px-6">
+        <!-- Back Button -->
+        <button id="back-to-list-btn" class="mb-8 text-indigo-600 hover:text-indigo-800 font-semibold flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+            </svg>
+            Kembali ke Daftar Properti
+        </button>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <!-- Left Column: Images & Map -->
+            <div class="lg:col-span-2">
+                <img id="detail-img" src="https://placehold.co/800x500/a3bffa/333333?text=Properti" alt="Foto Properti" class="w-full h-auto rounded-lg shadow-lg mb-8">
+                
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2">Deskripsi</h2>
+                <p id="detail-desc" class="text-gray-700 leading-relaxed mb-8">
+                    Ini adalah deskripsi properti. Rumah modern ini terletak di lokasi yang sangat strategis dengan akses mudah ke pusat perbelanjaan, sekolah internasional, dan rumah sakit. Dibangun dengan material berkualitas tinggi dan desain interior yang elegan, memberikan kenyamanan maksimal bagi penghuninya.
+                </p>
+
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2">Lokasi</h2>
+                <div id="detail-map-container" class="w-full h-80 rounded-lg overflow-hidden shadow-md">
+                </div>
+            </div>
+            
+            <!-- Right Column: Details & Agent -->
+            <div class="lg:col-span-1">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md sticky top-28">
+                    <h1 id="detail-title" class="text-3xl font-bold mb-2">Nama Properti</h1>
+                    <p id="detail-location" class="text-gray-600 mb-4 text-lg">Lokasi Properti</p>
+                    <p id="detail-price" class="text-4xl font-extrabold text-indigo-700 mb-6">Harga</p>
+
+                    <h3 class="text-xl font-semibold mb-4 border-t pt-4">Spesifikasi</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex justify-between"><span>Kamar Tidur:</span> <strong id="detail-kt" class="font-bold">N/A</strong></li>
+                        <li class="flex justify-between"><span>Kamar Mandi:</span> <strong id="detail-km" class="font-bold">N/A</strong></li>
+                        <li class="flex justify-between"><span>Luas Bangunan:</span> <strong id="detail-lb" class="font-bold">N/A m²</strong></li>
+                        <li class="flex justify-between"><span>Tipe:</span> <strong id="detail-type" class="font-bold">N/A</strong></li>
+                    </ul>
+
+                    <button class="mt-8 w-full bg-green-600 text-white py-3 rounded-lg font-bold text-lg hover:bg-green-700 transition duration-300">Hubungi Admin</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">RumahImpian</h3>
+                    <p class="text-gray-400">Platform jual beli properti terpercaya di Indonesia. Menemukan hunian impian jadi lebih mudah.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Navigasi</h4>
+                    <ul>
+                        <li class="mb-2"><a href="#" class="text-gray-400 hover:text-white">Properti Dijual</a></li>
+                        <li class="mb-2"><a href="#" class="text-gray-400 hover:text-white">Properti Disewa</a></li>
+                        <li class="mb-2"><a href="#" class="text-gray-400 hover:text-white">Agen Kami</a></li>
+                        <li class="mb-2"><a href="#" class="text-gray-400 hover:text-white">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Hubungi Kami</h4>
+                    <p class="text-gray-400 mb-2">Jl. Properti No. 123, Jakarta, Indonesia</p>
+                    <p class="text-gray-400 mb-2">Email: info@rumahimpian.com</p>
+                    <p class="text-gray-400">Telepon: (021) 123-4567</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Ikuti Kami</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.013-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.793 2.013 10.148 2 12.315 2zm-1.161 1.545c-1.04.048-1.691.21-2.227.427a3.397 3.397 0 00-1.215.885 3.397 3.397 0 00-.885 1.215c-.217.536-.379 1.187-.427 2.227-.048 1.006-.058 1.343-.058 3.71s.01 2.704.058 3.71c.048 1.04.21 1.691.427 2.227a3.397 3.397 0 00.885 1.215 3.397 3.397 0 001.215.885c.536.217 1.187.379 2.227.427 1.006.048 1.343.058 3.71.058s2.704-.01 3.71-.058c1.04-.048 1.691-.21 2.227-.427a3.397 3.397 0 001.215-.885 3.397 3.397 0 00.885-1.215c.217-.536.379-1.187.427-2.227.048-1.006.058-1.343.058-3.71s-.01-2.704-.058-3.71c-.048-1.04-.21-1.691-.427-2.227a3.397 3.397 0 00-.885-1.215 3.397 3.397 0 00-1.215-.885c-.536-.217-1.187-.379-2.227-.427-1.006-.048-1.343-.058-3.71-.058h-2.102zM12 8.118a5.21 5.21 0 100 10.42 5.21 5.21 0 000-10.42zM12 16a3.792 3.792 0 110-7.584 3.792 3.792 0 010 7.584z" clip-rule="evenodd" /></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-900">
+                <div class="container mx-auto px-6 py-4 text-center text-gray-400 text-sm">
+                    &copy; 2024 RumahImpian. Seluruh hak cipta dilindungi.
+                </div>
+            </div>
+        </footer>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Search Logic
+const heroSearchForm = document.getElementById('hero-search-form');
+const searchLocationInput = document.getElementById('search-location');
+const searchTypeInput = document.getElementById('search-type');
+const allPropertiesGrid = document.getElementById('all-properties-grid');
+const allPropertyCards = allPropertiesGrid.querySelectorAll('.property-card');
+const noResultsMessage = document.getElementById('no-results-message');
+
+function filterProperties(locationQuery, typeQuery) {
+    let visibleCardCount = 0;
+
+    allPropertyCards.forEach(card => {
+        // Ambil data dari kartu, pastikan ada (untuk kartu yg belum lengkap datanya)
+        const cardLocation = (card.dataset.location || '').toLowerCase();
+        const cardType = (card.dataset.type || '').toLowerCase();
+
+        // Cek kecocokan
+        const locationMatch = cardLocation.includes(locationQuery);
+        const typeMatch = (typeQuery === 'semua tipe' || cardType === typeQuery);
+
+        if (locationMatch && typeMatch) {
+            card.style.display = 'block';
+            visibleCardCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    // Tampilkan pesan jika tidak ada hasil
+    if (visibleCardCount === 0) {
+        noResultsMessage.classList.remove('hidden');
+    } else {
+        noResultsMessage.classList.add('hidden');
+    }
+}
+
+heroSearchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const locationValue = searchLocationInput.value.toLowerCase().trim();
+    const typeValue = searchTypeInput.value.toLowerCase();
+
+    // Jalankan filter
+    filterProperties(locationValue, typeValue);
+
+    // Pindah halaman
+    mainContent.classList.add('hidden');
+    propertyDetailPage.classList.add('hidden'); // Pastikan halaman detail juga tersembunyi
+    allPropertiesPage.classList.remove('hidden');
+    window.scrollTo(0, 0);
+});
+
+        // Page switching logic
+        const mainContent = document.getElementById('main-content');
+        const allPropertiesPage = document.getElementById('all-properties-page');
+        const viewAllBtn = document.getElementById('view-all-btn');
+        const backToMainLinks = document.querySelectorAll('.back-to-main');
+
+        // Modifikasi tombol 'Lihat Lebih Lengkap' untuk MERESET filter
+viewAllBtn.addEventListener('click', (e) => {
+    e.preventDefault(); 
+    filterProperties('', 'semua tipe'); // Reset filter
+    mainContent.classList.add('hidden');
+    allPropertiesPage.classList.remove('hidden');
+    window.scrollTo(0, 0); 
+});
+
+        backToMainLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Hanya jalankan jika halaman properti sedang aktif
+                if (allPropertiesPage.classList.contains('hidden') === false) {
+                    e.preventDefault();
+                    allPropertiesPage.classList.add('hidden');
+                    mainContent.classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                }
+            });
+        });
+        
+        
+                
+        // Property Detail Page Logic
+        const propertyDetailPage = document.getElementById('property-detail-page');
+        const viewDetailBtns = document.querySelectorAll('.view-detail-btn');
+        const backToListBtn = document.getElementById('back-to-list-btn');
+
+        viewDetailBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+            e.preventDefault();
+
+        // Cari kartu properti terdekat
+        const card = e.target.closest('.property-card');
+        const data = card.dataset;
+
+        // Isi data ke halaman detail
+        document.getElementById('detail-img').src = data.img;
+        document.getElementById('detail-title').innerText = data.title;
+        document.getElementById('detail-location').innerText = data.location;
+        document.getElementById('detail-price').innerText = data.price;
+        document.getElementById('detail-kt').innerText = data.kt;
+        document.getElementById('detail-km').innerText = data.km;
+        document.getElementById('detail-lb').innerText = data.lb + ' m²';
+        document.getElementById('detail-type').innerText = data.type;
+
+        const mapContainer = document.getElementById('detail-map-container');
+        mapContainer.innerHTML = `<iframe src="${data.mapEmbed}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+
+        // Sembunyikan halaman lain & tampilkan halaman detail
+        mainContent.classList.add('hidden');
+        allPropertiesPage.classList.add('hidden');
+        propertyDetailPage.classList.remove('hidden');
+
+        window.scrollTo(0, 0);
+            });
+        });
+
+// Modifikasi tombol 'Kembali ke Daftar' untuk MERESET filter
+backToListBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    filterProperties('', 'semua tipe'); // Reset filter
+    propertyDetailPage.classList.add('hidden');
+    allPropertiesPage.classList.remove('hidden'); 
+    window.scrollTo(0, 0);
+});
+
+// Update backToMainLinks untuk handle dari halaman detail
+backToMainLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        // Cek jika halaman detail aktif
+        if (propertyDetailPage.classList.contains('hidden') === false) {
+             e.preventDefault();
+             propertyDetailPage.classList.add('hidden');
+             mainContent.classList.remove('hidden');
+             window.scrollTo(0, 0);
+        }
+    });
+});
+    </script>
+</body>
+</html>
